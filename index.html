@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Service Operator - Audio Guide</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 4px solid #e74c3c;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            background: linear-gradient(135deg, #f1c40f, #f39c12);
+            padding: 12px 15px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            border-left: 5px solid #e67e22;
+            border-radius: 5px;
+            color: #2c3e50;
+        }
+        .section {
+            margin-bottom: 25px;
+        }
+        .subsection-title {
+            font-weight: bold;
+            color: #34495e;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            padding: 10px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+        }
+        .icon {
+            font-size: 1.3em;
+            margin-right: 8px;
+        }
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        li:hover {
+            background-color: #e8f4f8;
+            transform: translateX(5px);
+        }
+        .english {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+        .phonetic {
+            color: #2980b9;
+            font-style: italic;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+            padding-left: 10px;
+        }
+        .french {
+            color: #e74c3c;
+            font-style: italic;
+            margin-bottom: 12px;
+            font-size: 0.95em;
+            padding-left: 10px;
+        }
+        .audio-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .audio-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .audio-btn:active {
+            transform: scale(0.95);
+        }
+        .audio-btn.playing {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .speed-control {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: #ecf0f1;
+            border-radius: 10px;
+        }
+        .speed-control label {
+            font-weight: 600;
+            margin-right: 10px;
+            color: #2c3e50;
+        }
+        .speed-control select {
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: 2px solid #667eea;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .subsection-audio {
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚨 THE EMERGENCY SERVICE OPERATOR - AUDIO GUIDE</h1>
+
+```
+    <div class="speed-control">
+        <label for="speed">Vitesse de lecture:</label>
+        <select id="speed">
+            <option value="0.35">Ultra lent (0.35x)</option>
+            <option value="0.5" selected>Très lent (0.5x)</option>
+            <option value="0.75">Lent (0.75x)</option>
+            <option value="1">Normal (1x)</option>
+        </select>
+    </div>
+
+    <h2>L'OPÉRATEUR DU SERVICE D'URGENCE PREND LES DÉTAILS DE LA SITUATION</h2>
+    
+    <div class="section">
+        <div class="subsection-title"><span class="icon">📞</span> 911 operator. What is your emergency?</div>
+        <div class="phonetic">Naïne-wann-wann opérateur. Ouate iz ior imeurdjeunssi?</div>
+        <div class="french">Opérateur 911. Quelle est votre urgence ?</div>
+        <div style="margin-top: 10px;">
+            <button class="audio-btn" onclick="speak('911 operator. What is your emergency?')">
+                🔊 Écouter
+            </button>
+        </div>
+    </div>
+
+    <div class="section">
+        <ul>
+            <li>
+                <div class="english">• What is the reason for the call?</div>
+                <div class="phonetic">Ouate iz ze rizeunn for ze col?</div>
+                <div class="french">Quelle est la raison de l'appel ?</div>
+                <button class="audio-btn" onclick="speak('What is the reason for the call?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• What's your name? / What's his name?</div>
+                <div class="phonetic">Ouats ior néïme? / Ouats hiz néïme?</div>
+                <div class="french">Quel est votre nom ? / Quel est son nom ?</div>
+                <button class="audio-btn" onclick="speak('What is your name? What is his name?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Who are you?</div>
+                <div class="phonetic">Hou ar iou?</div>
+                <div class="french">Qui êtes-vous ?</div>
+                <button class="audio-btn" onclick="speak('Who are you?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• What's the name of your child?</div>
+                <div class="phonetic">Ouats ze néïme ov ior tchaïlde?</div>
+                <div class="french">Quel est le nom de votre enfant ?</div>
+                <button class="audio-btn" onclick="speak('What is the name of your child?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• How old are you? / How old is he?</div>
+                <div class="phonetic">Haou olde ar iou? / Haou olde iz hi?</div>
+                <div class="french">Quel âge avez-vous ? / Quel âge a-t-il ?</div>
+                <button class="audio-btn" onclick="speak('How old are you? How old is he?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Where are you?</div>
+                <div class="phonetic">Ouère ar iou?</div>
+                <div class="french">Où êtes-vous ?</div>
+                <button class="audio-btn" onclick="speak('Where are you?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• What's the address of the emergency?</div>
+                <div class="phonetic">Ouats zi adresse ov zi imeurdjeunssi?</div>
+                <div class="french">Quelle est l'adresse de l'urgence ?</div>
+                <button class="audio-btn" onclick="speak('What is the address of the emergency?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• What is your street number?</div>
+                <div class="phonetic">Ouate iz ior strite neumbeur?</div>
+                <div class="french">Quel est votre numéro de rue ?</div>
+                <button class="audio-btn" onclick="speak('What is your street number?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• What's the exact location of the incident?</div>
+                <div class="phonetic">Ouats zi igzacte lokéïcheunn ov zi incideunte?</div>
+                <div class="french">Quel est l'emplacement exact de l'incident ?</div>
+                <button class="audio-btn" onclick="speak('What is the exact location of the incident?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• What number are you calling from?</div>
+                <div class="phonetic">Ouate neumbeur ar iou coling fromme?</div>
+                <div class="french">De quel numéro appelez-vous ?</div>
+                <button class="audio-btn" onclick="speak('What number are you calling from?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• What happened? / Tell me exactly what has happened.</div>
+                <div class="phonetic">Ouate hapeuned? / Tel mi igzactli ouate haze hapeuned.</div>
+                <div class="french">Que s'est-il passé ? / Dites-moi exactement ce qui s'est passé.</div>
+                <button class="audio-btn" onclick="speak('What happened? Tell me exactly what has happened.')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• When did it happen?</div>
+                <div class="phonetic">Ouenne dide ite hapeun?</div>
+                <div class="french">Quand est-ce arrivé ?</div>
+                <button class="audio-btn" onclick="speak('When did it happen?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• How many people are involved?</div>
+                <div class="phonetic">Haou mèni pipol ar involvde?</div>
+                <div class="french">Combien de personnes sont impliquées ?</div>
+                <button class="audio-btn" onclick="speak('How many people are involved?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Is anyone trapped in the vehicle?</div>
+                <div class="phonetic">Iz èni-ouanne trapte inne ze viikol?</div>
+                <div class="french">Quelqu'un est-il coincé dans le véhicule ?</div>
+                <button class="audio-btn" onclick="speak('Is anyone trapped in the vehicle?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• If there has been an assault, is the area safe?</div>
+                <div class="phonetic">Ife zère haze bine ane assolte, iz zi èria séïfe?</div>
+                <div class="french">S'il y a eu une agression, la zone est-elle sûre ?</div>
+                <button class="audio-btn" onclick="speak('If there has been an assault, is the area safe?')">🔊 Écouter</button>
+            </li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <div class="subsection-title"><span class="icon">📞</span> Tell me more about how you're feeling now.</div>
+        <div class="phonetic">Tel mi mor abaout haou ior filing naou.</div>
+        <div class="french">Dites-moi comment vous vous sentez maintenant.</div>
+        <div style="margin-top: 10px;">
+            <button class="audio-btn" onclick="speak('Tell me more about how you are feeling now.')">
+                🔊 Écouter
+            </button>
+        </div>
+        
+        <ul style="margin-top: 20px;">
+            <li>
+                <div class="english">• Are you alone?</div>
+                <div class="phonetic">Ar iou aloune?</div>
+                <div class="french">Êtes-vous seul(e) ?</div>
+                <button class="audio-btn" onclick="speak('Are you alone?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Do you take medicines?</div>
+                <div class="phonetic">Dou iou téïke médicinze?</div>
+                <div class="french">Prenez-vous des médicaments ?</div>
+                <button class="audio-btn" onclick="speak('Do you take medicines?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• How high is your temperature?</div>
+                <div class="phonetic">Haou haï iz ior tempeuratcheur?</div>
+                <div class="french">Quelle est votre température ?</div>
+                <button class="audio-btn" onclick="speak('How high is your temperature?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• What's the age, gender, and medical history of the patient?</div>
+                <div class="phonetic">Ouats zi éïdje, djèndeur, ande mèdicol histori ov ze péïcheunte?</div>
+                <div class="french">Quels sont l'âge, le sexe et les antécédents médicaux du patient ?</div>
+                <button class="audio-btn" onclick="speak('What is the age, gender, and medical history of the patient?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Which part of the body was injured?</div>
+                <div class="phonetic">Ouitch parte ov ze bodi ouaze indjeurd?</div>
+                <div class="french">Quelle partie du corps a été blessée ?</div>
+                <button class="audio-btn" onclick="speak('Which part of the body was injured?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Is he/she conscious? / Is he/she unconscious?</div>
+                <div class="phonetic">Iz hi/chi concheusse? / Iz hi/chi eun-concheusse?</div>
+                <div class="french">Est-il/elle conscient(e) ? / Est-il/elle inconscient(e) ?</div>
+                <button class="audio-btn" onclick="speak('Is he conscious? Is he unconscious?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Is he/she breathing?</div>
+                <div class="phonetic">Iz hi/chi brizing?</div>
+                <div class="french">Respire-t-il/elle ?</div>
+                <button class="audio-btn" onclick="speak('Is he breathing?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Is he/she bleeding?</div>
+                <div class="phonetic">Iz hi/chi bliding?</div>
+                <div class="french">Saigne-t-il/elle ?</div>
+                <button class="audio-btn" onclick="speak('Is he bleeding?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Is there any serious bleeding?</div>
+                <div class="phonetic">Iz zère èni sirieusse bliding?</div>
+                <div class="french">Y a-t-il un saignement grave ?</div>
+                <button class="audio-btn" onclick="speak('Is there any serious bleeding?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Does he/she have any allergies?</div>
+                <div class="phonetic">Deuze hi/chi have èni alerdjize?</div>
+                <div class="french">A-t-il/elle des allergies ?</div>
+                <button class="audio-btn" onclick="speak('Does he have any allergies?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Does the patient have chest pain?</div>
+                <div class="phonetic">Deuze ze péïcheunte have tcheste péïne?</div>
+                <div class="french">Le patient a-t-il des douleurs à la poitrine ?</div>
+                <button class="audio-btn" onclick="speak('Does the patient have chest pain?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Give him/her... / Don't give him/her...</div>
+                <div class="phonetic">Guive himme/heur... / Donte guive himme/heur...</div>
+                <div class="french">Donnez-lui... / Ne lui donnez pas...</div>
+                <button class="audio-btn" onclick="speak('Give him. Do not give him.')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Now listen to me carefully.</div>
+                <div class="phonetic">Naou lisseunn tou mi kèrefouli.</div>
+                <div class="french">Maintenant écoutez-moi attentivement.</div>
+                <button class="audio-btn" onclick="speak('Now listen to me carefully.')">🔊 Écouter</button>
+            </li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <div class="subsection-title"><span class="icon">🆘</span> Don't worry!</div>
+        <div class="phonetic">Donte oueurri!</div>
+        <div class="french">Ne vous inquiétez pas !</div>
+        <div style="margin-top: 10px;">
+            <button class="audio-btn" onclick="speak('Do not worry!')">🔊 Écouter</button>
+        </div>
+    </div>
+
+    <h2>INSTRUCTIONS ET CONSEILS DE L'OPÉRATEUR</h2>
+
+    <div class="section">
+        <ul>
+            <li>
+                <div class="english">• Calm down! / Don't panic!</div>
+                <div class="phonetic">Calme daoune! / Donte panike!</div>
+                <div class="french">Calmez-vous ! / Ne paniquez pas !</div>
+                <button class="audio-btn" onclick="speak('Calm down! Do not panic!')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• You must stay at home.</div>
+                <div class="phonetic">Iou meuste stéï ate homme.</div>
+                <div class="french">Vous devez rester à la maison.</div>
+                <button class="audio-btn" onclick="speak('You must stay at home.')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Now you have to go right away to emergency.</div>
+                <div class="phonetic">Naou iou have tou go raïte awéï tou imeurdjeunssi.</div>
+                <div class="french">Maintenant vous devez aller immédiatement aux urgences.</div>
+                <button class="audio-btn" onclick="speak('Now you have to go right away to emergency.')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Please don't worry but you need to go to hospital. I send you an ambulance.</div>
+                <div class="phonetic">Plize donte oueurri beutte iou nide tou go tou hospitol. Aï sènde iou ane ambiouleuunce.</div>
+                <div class="french">S'il vous plaît ne vous inquiétez pas mais vous devez aller à l'hôpital. Je vous envoie une ambulance.</div>
+                <button class="audio-btn" onclick="speak('Please do not worry but you need to go to hospital. I send you an ambulance.')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Help is on its way!</div>
+                <div class="phonetic">Hèlpe iz onne itss ouéï!</div>
+                <div class="french">Les secours sont en route !</div>
+                <button class="audio-btn" onclick="speak('Help is on its way!')">🔊 Écouter</button>
+            </li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <div class="subsection-title"><span class="icon">📞</span> Hold the line. / Stay on the line.</div>
+        <div class="phonetic">Holde ze laïne. / Stéï onne ze laïne.</div>
+        <div class="french">Restez en ligne. / Ne quittez pas.</div>
+        <div style="margin-top: 10px;">
+            <button class="audio-btn" onclick="speak('Hold the line. Stay on the line.')">
+                🔊 Écouter
+            </button>
+        </div>
+        
+        <ul style="margin-top: 20px;">
+            <li>
+                <div class="english">• I'll put you through to a doctor.</div>
+                <div class="phonetic">Aïl pout iou throu tou a docteur.</div>
+                <div class="french">Je vais vous passer un médecin.</div>
+                <button class="audio-btn" onclick="speak('I will put you through to a doctor.')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Don't hang up the phone.</div>
+                <div class="phonetic">Donte hange eupe ze fonne.</div>
+                <div class="french">Ne raccrochez pas le téléphone.</div>
+                <button class="audio-btn" onclick="speak('Do not hang up the phone.')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Can you spell your name, please?</div>
+                <div class="phonetic">Kane iou spèl ior néïme, plize?</div>
+                <div class="french">Pouvez-vous épeler votre nom, s'il vous plaît ?</div>
+                <button class="audio-btn" onclick="speak('Can you spell your name, please?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Can you repeat, please?</div>
+                <div class="phonetic">Kane iou ripite, plize?</div>
+                <div class="french">Pouvez-vous répéter, s'il vous plaît ?</div>
+                <button class="audio-btn" onclick="speak('Can you repeat, please?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Could you repeat, please?</div>
+                <div class="phonetic">Koude iou ripite, plize?</div>
+                <div class="french">Pourriez-vous répéter, s'il vous plaît ?</div>
+                <button class="audio-btn" onclick="speak('Could you repeat, please?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Could you slow down a little?</div>
+                <div class="phonetic">Koude iou slo daoune a litol?</div>
+                <div class="french">Pourriez-vous parler un peu plus lentement ?</div>
+                <button class="audio-btn" onclick="speak('Could you slow down a little?')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Stay calm. Speak clearly.</div>
+                <div class="phonetic">Stéï calme. Spik clirli.</div>
+                <div class="french">Restez calme. Parlez clairement.</div>
+                <button class="audio-btn" onclick="speak('Stay calm. Speak clearly.')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Sorry, I'm having a little trouble hearing.</div>
+                <div class="phonetic">Sori, aïme having a litol treubeuul hiring.</div>
+                <div class="french">Désolé, j'ai un peu de mal à entendre.</div>
+                <button class="audio-btn" onclick="speak('Sorry, I am having a little trouble hearing.')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• Sorry, I didn't quite catch that.</div>
+                <div class="phonetic">Sori, aï dideunte kouaïte katch zate.</div>
+                <div class="french">Désolé, je n'ai pas bien compris.</div>
+                <button class="audio-btn" onclick="speak('Sorry, I did not quite catch that.')">🔊 Écouter</button>
+            </li>
+            <li>
+                <div class="english">• You can hang up.</div>
+                <div class="phonetic">Iou kane hange eupe.</div>
+                <div class="french">Vous pouvez raccrocher.</div>
+                <button class="audio-btn" onclick="speak('You can hang up.')">🔊 Écouter</button>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    let currentUtterance = null;
+
+    function speak(text) {
+        // Arrêter la lecture précédente s'il y en a une
+        if (currentUtterance) {
+            speechSynthesis.cancel();
+        }
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        
+        // Obtenir la vitesse depuis le dropdown
+        const speed = parseFloat(document.getElementById('speed').value);
+        utterance.rate = speed;
+        
+        // Options pour une meilleure prononciation
+        utterance.pitch = 1;
+        utterance.volume = 1;
+
+        currentUtterance = utterance;
+
+        // Ajouter la classe "playing" au bouton
+        speechSynthesis.speak(utterance);
+
+        utterance.onend = function() {
+            currentUtterance = null;
+        };
+    }
+
+    // Arrêter la lecture quand on change la vitesse
+    document.getElementById('speed').addEventListener('change', function() {
+        if (currentUtterance) {
+            speechSynthesis.cancel();
+            currentUtterance = null;
+        }
+    });
+
+    // Arrêter tout quand on quitte la page
+    window.addEventListener('beforeunload', function() {
+        speechSynthesis.cancel();
+    });
+</script>
+```
+
+</body>
+</html>
